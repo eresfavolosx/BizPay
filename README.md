@@ -36,3 +36,9 @@ git clone https://github.com/eresfavolosx/BizPay.git
 cd BizPay
 npx serve BizPay
 ```
+
+## Release checks
+
+The standalone prototype starts at `BizPay/index.html` and uses four pages with native help dialogs. The portfolio snapshot in `novuworks/subdomains/bizpay` adds invoice and history flows. Keep shared assets aligned and review intentional UI differences before updating either copy.
+
+The browser workflow runs `node --test tests/browser.cjs` with Playwright and Chromium. It intercepts external requests and uses local files.
