@@ -20,7 +20,7 @@ Everyday exchanges between friends, neighbors, and local Caribbean SMBs often fe
 ## ⚙️ The Technology
 - **HTML5 & Material Design Lite (MDL 1.2.1):** Responsive drawer layout, expandable search bar, data tables, and native `<dialog>` interaction across `index.html`, `Pages/Payments.html`, `Pages/Payroll.html`, and `Pages/Fulltime-details.html`.
 - **Bootstrap & Custom CSS:** Responsive grid columns (`container`, `row`, `col-md-*`) paired with custom dashboard styling (`BizPay/styles.css`).
-- **Vanilla JavaScript & jQuery:** Smooth anchor scrolling, hover state helpers, and modal triggers (`BizPay/Assets/JS/script.js` and inline page scripts), plus Add-to-Home-Screen metadata.
+- **Vanilla JavaScript** handles the help buttons and navigation links on all four pages through `BizPay/Assets/JS/script.js`. The native help dialog works without third-party scripts.
 
 ---
 

@@ -1,24 +1,21 @@
-$(document).ready(function() {
-    $(function() {
-        $('a[href*="#"]:not([href="#"])').click(function() {
-            if (location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') && location.hostname == this.hostname) {
-                var target = $(this.hash);
-                target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
-                if (target.length) {
-                    $('html, body').animate({
-                        scrollTop: target.offset().top
-                    }, 1000);
-                    return false;
-                }
+(() => {
+    const dialog = document.querySelector('#bizpay-help');
+    if (!dialog) return;
+    if (!dialog.showModal && window.dialogPolyfill) {
+        window.dialogPolyfill.registerDialog(dialog);
+    }
+
+    document.querySelectorAll('#show-dialog, [data-open-help]').forEach(trigger => {
+        trigger.addEventListener('click', event => {
+            event.preventDefault();
+            if (dialog.open) return;
+            if (typeof dialog.showModal === 'function') {
+                dialog.showModal();
+            } else {
+                window.alert(dialog.querySelector('.mdl-dialog__content').textContent.trim());
             }
         });
     });
-});
 
-/* Demo purposes only */
-$(".hover").mouseleave(
-  function () {
-    $(this).removeClass("hover");
-  }
-);
-
+    dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+})();

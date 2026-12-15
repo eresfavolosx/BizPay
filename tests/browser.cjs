@@ -22,6 +22,8 @@ async function localPage(t, folder) {
 
 test('navigation and help dialogs work across the four prototype pages', async t => {
   const page = await localPage(t, 'BizPay');
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
   for (const file of ['index.html','Pages/Payments.html','Pages/Payroll.html','Pages/Fulltime-details.html']) {
     const response = await page.goto('https://demo.test/' + file);
     assert.equal(response.status(), 200);
@@ -31,8 +33,17 @@ test('navigation and help dialogs work across the four prototype pages', async t
       const code = await page.evaluate(async href => (await fetch(href)).status, url);
       assert.equal(code, 200, url);
     }
-    await page.locator('#show-dialog').click();
+    assert.deepEqual(errors, [], file);
+    const help = page.getByRole('button', {name: 'Open BizPay help'});
+    await help.focus();
+    await page.keyboard.press('Enter');
+    await page.getByRole('dialog', { name: 'We are still getting there!' }).waitFor();
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('dialog[open]').count(), 0);
+    assert.ok(await help.evaluate(el => document.activeElement === el));
+    await page.locator('[data-open-help]').click();
     await page.locator('dialog[open] .close').click();
     assert.equal(await page.locator('dialog[open]').count(), 0);
+    assert.deepEqual(errors, [], file);
   }
 });

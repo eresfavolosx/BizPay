@@ -21,19 +21,14 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="description" content="College doesn't have to be expensive">
+    <meta name="description" content="Explore the BizPay community payments and payroll prototype.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <link rel="icon" href="../images/athmovil-logo.png">
-    <title>BizPay</title>
+    <title>Payments | BizPay</title>
 
     <!-- Page styles -->
 
-    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js">
-    </script>
-    <script type="text/javascript" src="../Assets/JS/parallax.min.js">
-    </script>
-    <script type="text/javascript" src="../Assets/JS/script.js">
-    </script>
+    <script defer src="../Assets/JS/script.js"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
     <link rel="stylesheet" href="https://code.getmdl.io/1.2.1/material.grey-deep_orange.min.css">
@@ -44,7 +39,7 @@
 
 
     <!-- Page JS -->
-    <script src="https://code.getmdl.io/1.2.1/material.min.js"></script>
+    <script defer src="https://code.getmdl.io/1.2.1/material.min.js"></script>
     <script src="https://use.fontawesome.com/cb7558c9f5.js"></script>
 
     <style>
@@ -89,7 +84,7 @@ even in small screens. -->
                 <a class="mdl-navigation__link" href="../index.html"><i class="material-icons nav-icon" role="presentation">home</i>Home</a>
                 <a class="mdl-navigation__link is-active" href="Payments.html"><i class="material-icons nav-icon" role="presentation">payment</i>Payments</a>
                 <a class="mdl-navigation__link" href="Payroll.html"><i class="material-icons nav-icon" role="presentation">people</i>Pay-Roll</a>
-                <a class="mdl-navigation__link" href="#help" data-open-help="true"><i class="material-icons nav-icon" role="presentation">help</i>Help</a>
+                <a class="mdl-navigation__link" href="#help" data-open-help="true" aria-haspopup="dialog" aria-controls="bizpay-help"><i class="material-icons nav-icon" role="presentation">help</i>Help</a>
             </nav>
         </div>
         <main class="mdl-layout__content">
@@ -204,11 +199,11 @@ even in small screens. -->
             </div>
         </main>
     </div>
-            <button class="mdl-button mdl-js-button mdl-button--colored mdl-button--fab view-source" id="show-dialog">
+            <button class="mdl-button mdl-js-button mdl-button--colored mdl-button--fab view-source" type="button" id="show-dialog" aria-label="Open BizPay help" aria-haspopup="dialog" aria-controls="bizpay-help">
                 <i class="material-icons">add</i>
             </button>
-            <dialog class="mdl-dialog">
-                <h4 class="mdl-dialog__title">We are still getting there!</h4>
+            <dialog class="mdl-dialog" id="bizpay-help" aria-labelledby="help-title">
+                <h4 class="mdl-dialog__title" id="help-title">We are still getting there!</h4>
                 <div class="mdl-dialog__content">
                     <p>
                         Soon you will be able to use Bizpay and all of its functionality online, but just not yet.
@@ -218,33 +213,6 @@ even in small screens. -->
                     <button type="button" class="mdl-button close">Okay!</button>
                 </div>
             </dialog>
-            <script>
-                var dialog = document.querySelector('dialog');
-                var showDialogButton = document.querySelector('#show-dialog');
-                if (dialog) {
-                    if (!dialog.showModal && typeof dialogPolyfill !== 'undefined') {
-                        dialogPolyfill.registerDialog(dialog);
-                    }
-                    if (showDialogButton) {
-                        showDialogButton.addEventListener('click', function() {
-                            dialog.showModal();
-                        });
-                    }
-                    document.querySelectorAll('[data-open-help]').forEach(function(link) {
-                        link.addEventListener('click', function(e) {
-                            e.preventDefault();
-                            dialog.showModal();
-                        });
-                    });
-                    var closeButton = dialog.querySelector('.close');
-                    if (closeButton) {
-                        closeButton.addEventListener('click', function() {
-                            dialog.close();
-                        });
-                    }
-                }
-            </script>
-            <script src="https://code.getmdl.io/1.2.1/material.min.js"></script>
 </body>
 
 </html>
